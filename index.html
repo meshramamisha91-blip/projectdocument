@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Powered Resume Screening System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LOGIN SECTION -->
+<div class="container" id="login-section">
+  <h2>Admin Login</h2>
+  <input type="email" id="admin-email" placeholder="Email">
+  <input type="password" id="admin-pass" placeholder="Password">
+  <button id="login-btn">Login</button>
+</div>
+
+<!-- CANDIDATE REGISTRATION SECTION -->
+<div class="container" id="candidate-section" style="display:none;">
+  <h2>Candidate Registration</h2>
+  <input type="text" id="cname" placeholder="Full Name">
+  <input type="email" id="cemail" placeholder="Email">
+  <input type="text" id="cphone" placeholder="Phone">
+  <input type="text" id="cskills" placeholder="Skills (Java,Python,SQL)">
+  <input type="text" id="cexp" placeholder="Experience (2 years)">
+  <input type="text" id="crequired" placeholder="Job Required Skills">
+  <input type="file" id="cresume" accept="application/pdf">
+  <button id="apply-btn">Apply Now</button>
+</div>
+
+<!-- DASHBOARD SECTION -->
+<div class="container" id="dashboard-section" style="display:none;width:900px;">
+  <h2>Admin Dashboard</h2>
+
+  <!-- ANALYTICS CARDS -->
+  <div class="dashboard">
+    <div class="card"><h3 id="total">0</h3><p>Total Applicants</p></div>
+    <div class="card"><h3 id="shortlisted">0</h3><p>Shortlisted</p></div>
+    <div class="card"><h3 id="rejected">0</h3><p>Rejected</p></div>
+  </div>
+
+  <!-- CANDIDATE TABLE -->
+  <button onclick="loadCandidates()">Refresh List</button>
+  <table id="candidate-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Score</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- APPLICATION STATUS TRACKING -->
+  <h2>Track Application Status</h2>
+  <input type="text" id="track-id" placeholder="Enter Candidate ID">
+  <button onclick="checkStatus()">Check Status</button>
+  <h3 id="track-result"></h3>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
